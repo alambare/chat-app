@@ -28,7 +28,10 @@ Set environment variables to customize:
 cargo make verify    # Format, lint, test, docs
 cargo make pre-commit # Quick checks
 cargo test           # Run tests
+cargo make cov-fast  # Generate coverage report
 ```
+
+Current test coverage: **74.74%** (219/293 lines covered) across 44 tests.
 
 ## License
 
