@@ -1,0 +1,18 @@
+[package]
+name = "client"
+version.workspace = true
+edition.workspace = true
+description = "Async chat client with automatic reconnection and message persistence"
+authors.workspace = true
+repository.workspace = true
+license.workspace = true
+keywords = ["chat", "client", "tcp", "async", "tokio"]
+categories = ["network-programming"]
+
+[[bin]]
+name = "client"
+path = "src/main.rs"
+doc = true
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }

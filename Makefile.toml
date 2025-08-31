@@ -1,0 +1,107 @@
+# Chat App Development Tasks
+# 
+# This file defines automation tasks for the Chat App project.
+# 
+# Quick start:
+#   cargo make verify     - Run all quality checks (format, lint, test, doc)
+#   cargo make pre-commit - Quick checks before committing
+#   cargo make run-server - Start the chat server
+#   cargo make run-client - Start the chat client
+#
+# For a full list of tasks: cargo make --list-all-steps
+# For detailed contributing guidelines, see CONTRIBUTING.md
+
+[config]
+default_to_workspace = false
+
+[tasks.format]
+description = "Format code using rustfmt"
+command = "cargo"
+args = ["fmt"]
+
+[tasks.lint]
+description = "Run clippy for linting"
+command = "cargo"
+args = ["clippy", "--all-targets", "--all-features", "--", "-D", "warnings"]
+
+[tasks.test]
+description = "Run all tests"
+command = "cargo"
+args = ["test"]
+
+[tasks.doc]
+description = "Generate documentation"
+command = "cargo"
+args = ["doc", "--no-deps"]
+
+[tasks.check]
+description = "Check code without building"
+command = "cargo"
+args = ["check", "--all-targets", "--all-features"]
+
+[tasks.build]
+description = "Build the project"
+command = "cargo"
+args = ["build"]
+
+[tasks.build-release]
+description = "Build the project in release mode"
+command = "cargo"
+args = ["build", "--release"]
+
+[tasks.clean]
+description = "Clean build artifacts"
+command = "cargo"
+args = ["clean"]
+
+# Combined tasks
+[tasks.verify]
+description = "Run all verification tasks"
+dependencies = ["format", "lint", "test", "doc"]
+
+[tasks.ci]
+description = "Run CI pipeline (no formatting, just checks)"
+dependencies = ["check", "lint", "test", "doc"]
+
+[tasks.pre-commit]
+description = "Run pre-commit checks"
+dependencies = ["format", "lint", "test"]
+
+[tasks.quick-check]
+description = "Quick development check"
+dependencies = ["check", "lint"]
+
+# Development server tasks
+[tasks.run-server]
+description = "Run the chat server"
+command = "cargo"
+args = ["run", "--bin", "server"]
+
+[tasks.run-client]
+description = "Run the chat client"
+command = "cargo"
+args = ["run", "--bin", "client"]
+
+# Watch tasks (requires cargo-watch)
+[tasks.watch-test]
+description = "Watch and run tests on file changes"
+command = "cargo"
+args = ["watch", "-x", "test"]
+dependencies = ["install-cargo-watch"]
+
+[tasks.watch-check]
+description = "Watch and check on file changes"
+command = "cargo"
+args = ["watch", "-x", "check"]
+dependencies = ["install-cargo-watch"]
+
+# Installation tasks
+[tasks.install-cargo-watch]
+description = "Install cargo-watch if not present"
+command = "cargo"
+args = ["install", "cargo-watch"]
+condition = { fail_message = "cargo-watch not found", files_not_exist = ["${HOME}/.cargo/bin/cargo-watch"] }
+
+[tasks.install-tools]
+description = "Install required development tools"
+dependencies = ["install-cargo-watch"]

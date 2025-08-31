@@ -1,0 +1,46 @@
+# Rust build artifacts
+/target/
+
+# Cargo.lock should be committed for applications
+# but ignored for libraries - this is an application
+# so we keep Cargo.lock in version control
+
+# IDE files
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Environment files (may contain secrets)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+*.backup
+
+# Documentation build
+/doc/
+
+# Test artifacts
+test-results/
+coverage/

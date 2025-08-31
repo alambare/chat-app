@@ -1,0 +1,22 @@
+[workspace]
+members = [ 
+    "server",
+    "client"
+]
+
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Aubin Lambaré"]
+description = "A robust async chat application built with Rust and Tokio"
+documentation = "https://github.com/yourusername/chat_app#readme"
+homepage = "https://github.com/yourusername/chat_app"
+repository = "https://github.com/yourusername/chat_app"
+license = "MIT"
+license-file = "LICENSE"
+readme = "README.md"
+keywords = ["chat", "tcp", "async", "tokio", "networking"]
+categories = ["network-programming", "command-line-utilities"]
+rust-version = "1.70"

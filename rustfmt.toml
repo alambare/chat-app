@@ -1,0 +1,13 @@
+# Rustfmt configuration
+# See https://rust-lang.github.io/rustfmt/ for all options
+
+max_width = 100
+hard_tabs = false
+tab_spaces = 4
+newline_style = "Unix"
+
+# Basic formatting that works with stable rust
+reorder_imports = true
+use_field_init_shorthand = true
+use_try_shorthand = true
+remove_nested_parens = true
